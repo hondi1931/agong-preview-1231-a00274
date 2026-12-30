@@ -1,0 +1,201 @@
+<!doctype html>
+<html lang="zh-CN" class="agong-theme">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#3D5A31">
+  <meta name="robots" content="noindex, nofollow">
+  <title>新会陈皮 · 溯源档案 | 阿公陈皮</title>
+  <link rel="preload" href="./media/fonts/nansong-headings.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="./templets/css/agong-theme.css">
+  <link rel="stylesheet" href="./h5-page.css">
+  <link rel="stylesheet" href="./film.css">
+  <script src="./h5-content.js" defer></script>
+  <script src="./film-catalog.js" defer></script>
+  <script src="./field-catalog.js" defer></script>
+  <script src="./h5-page.js" defer></script>
+  <script src="./film.js" defer></script>
+  <script src="./templets/js/chart.js" defer></script>
+  <script src="./uploads/qiwen.js" defer></script>
+  <script src="./h5-environment.js" defer></script>
+</head>
+<body class="h5-archive" id="top">
+  <header class="archive-head">
+    <div class="archive-frame archive-head-inner">
+      <a class="archive-brand" href="#top" aria-label="阿公陈皮，回到顶部">
+        <img src="./media/agong/wordmark-on-dark.svg" width="539" height="139" alt="阿公陈皮">
+      </a>
+    </div>
+  </header>
+
+  <main>
+    <section class="cover" aria-labelledby="archive-heading">
+      <picture>
+        <source media="(max-width: 639px)" srcset="./media/film/covers/8494.webp 1080w, ./media/film/covers/8494-wide.webp 2048w" sizes="max(100vw, min(144vw, 82svh))">
+        <img src="./media/film/covers/8495-wide.webp" fetchpriority="high" alt="绿叶间成串的金黄茶枝柑">
+      </picture>
+      <div class="archive-frame cover-copy">
+        <h1 id="archive-heading"><span class="cover-name">新会陈皮</span><span class="cover-tag">溯源</span></h1>
+        <button class="watch-film" type="button" data-watch="orchard" aria-label="播放完整影片《从采摘到入仓》，1 分 47 秒">
+          <span class="play-disc"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 5.4A1.6 1.6 0 0 1 8.46 4l11 6.58a1.66 1.66 0 0 1 0 2.84L8.46 20A1.6 1.6 0 0 1 6 18.6Z"/></svg></span>
+        </button>
+      </div>
+    </section>
+    <div class="archive-main">
+      <div class="owner-band">
+        <section class="archive-frame ownership" aria-label="藏客信息">
+          <dl>
+            <div class="owner"><dt>藏客</dt><dd id="customer-name"></dd></div>
+            <div class="source-orchard"><dt>果园名称</dt><dd id="hero-orchard"></dd></div>
+            <div class="batch">
+              <dt>批次编号</dt>
+              <dd>
+                <span id="hero-batch"></span>
+                <button class="copy-button" id="copy-number" type="button" aria-label="复制批次编号" title="复制批次编号">
+                  <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="8.5" y="8.5" width="12" height="13" rx="2"/><path d="M15.5 5V4.5a2 2 0 0 0-2-2H5.5a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2H6"/></svg>
+                </button>
+              </dd>
+            </div>
+          </dl>
+        </section>
+      </div>
+
+      <section class="archive-frame journal" id="journal" aria-labelledby="journal-title">
+        <div class="journal-head">
+          <h2 id="journal-title">从采摘到入仓</h2>
+          <span class="swipe-tip">左右滑动</span>
+        </div>
+        <div id="story-grid"></div>
+      </section>
+
+      <section class="archive-trace" id="trace" aria-labelledby="trace-title">
+        <div class="trace-band">
+          <div class="archive-frame trace-heading">
+            <h2 id="trace-title">溯源信息</h2>
+            <button id="expand-all" type="button" aria-controls="sections">
+              <span>全部收起</span>
+              <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 4 6 6 6-6M6 20l6-6 6 6"/></svg>
+            </button>
+          </div>
+        </div>
+        <div class="archive-frame archive-sections" id="sections">
+          <details class="archive-panel" id="planting" open>
+            <summary><span class="chapter" aria-hidden="true">01</span><h3>种植溯源</h3></summary>
+            <div class="h5-panel-body field-list">
+              <dl id="planting-rows" class="h5-rows"></dl>
+            </div>
+          </details>
+          <details class="archive-panel" id="report" open>
+            <summary><span class="chapter" aria-hidden="true">02</span><h3>检测报告</h3></summary>
+            <div class="h5-panel-body" id="report-content"></div>
+          </details>
+          <details class="archive-panel" id="processing" open>
+            <summary><span class="chapter" aria-hidden="true">03</span><h3>加工溯源</h3></summary>
+            <div class="h5-processing" id="process-content"></div>
+          </details>
+          <details class="archive-panel" id="product" open>
+            <summary><span class="chapter" aria-hidden="true">04</span><h3>产品信息</h3></summary>
+            <div class="h5-panel-body field-list">
+              <dl id="product-rows" class="h5-rows"></dl>
+            </div>
+          </details>
+          <details class="archive-panel" id="environment" open>
+            <summary><span class="chapter" aria-hidden="true">05</span><h3>环境监测数据</h3></summary>
+            <div class="h5-panel-body h5-environment" id="environment-archive">
+              <div class="history-title">
+                <h4 id="environment-history-title">往期监测参考</h4>
+                <p class="h5-environment-period" id="environment-period"></p>
+              </div>
+              <div class="history-layout">
+                <div>
+                  <table class="h5-environment-table" aria-labelledby="environment-history-title">
+                    <thead>
+                      <tr><th scope="col">指标</th><th scope="col">最小值</th><th scope="col">平均值</th><th scope="col">最大值</th></tr>
+                    </thead>
+                    <tbody id="environment-rows"></tbody>
+                  </table>
+                  <p class="h5-environment-light" id="environment-light"></p>
+                </div>
+                <div class="trend">
+                  <div class="h5-environment-options" id="environment-options" role="group" aria-label="查看往期监测趋势"></div>
+                  <div class="h5-environment-chart">
+                    <canvas id="environment-chart" role="img" aria-label="往期环境监测趋势"></canvas>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </details>
+        </div>
+      </section>
+      <footer class="foot-band">
+        <div class="archive-frame archive-foot">
+          <p>工序影像记录现场，<span>批次信息以实际凭证为准。</span></p>
+          <a href="#top">回到顶部 <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m5 11 7-7 7 7M12 4v16"/></svg></a>
+        </div>
+      </footer>
+    </div>
+  </main>
+  <dialog class="h5-dialog" id="media-dialog" aria-labelledby="media-dialog-title">
+    <div class="h5-dialog-header">
+      <h2 id="media-dialog-title"></h2>
+      <form method="dialog"><button type="submit" autofocus aria-label="关闭预览"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m5 5 14 14M5 19 19 5"/></svg></button></form>
+    </div>
+    <div id="media-dialog-content"></div>
+  </dialog>
+  <dialog class="screen" id="album" aria-labelledby="album-title">
+    <div class="screen-head">
+      <h2 id="album-title">实拍相册</h2>
+      <form method="dialog"><button aria-label="关闭相册" autofocus><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m5 5 14 14M5 19 19 5"/></svg></button></form>
+    </div>
+    <div class="album-tools">
+      <label for="album-select">跳转工序</label>
+      <select id="album-select" aria-controls="albums"></select>
+    </div>
+    <div id="albums"></div>
+  </dialog>
+  <dialog class="screen" id="viewer" aria-label="查看实拍照片">
+    <div class="viewer-canvas" id="photo-room" tabindex="0" aria-label="左右滑动换图，双击或双指缩放">
+      <img id="full-photo" alt="" draggable="false">
+    </div>
+    <div class="viewer-top">
+      <button type="button" class="view-count" data-album aria-label="查看全部照片" title="查看全部照片">
+        <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>
+      </button>
+      <span id="photo-index" aria-live="polite"></span>
+      <form method="dialog"><button aria-label="关闭照片" title="关闭照片" autofocus><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m5 5 14 14M5 19 19 5"/></svg></button></form>
+    </div>
+    <div class="viewer-bottom">
+      <div id="photo-info" hidden>
+        <p id="photo-caption"></p>
+        <span id="shot-stage"></span>
+        <time id="shot-time"></time>
+      </div>
+      <div class="viewer-row">
+        <button type="button" id="previous" aria-label="上一张" title="上一张"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m15 5-7 7 7 7"/></svg></button>
+        <button type="button" class="zoom-button" id="zoom" aria-label="放大照片" title="放大照片" aria-pressed="false">
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="6.7"/><path d="m15 15 5 5M7 10h6"/><path class="plus" d="M10 7v6"/></svg>
+        </button>
+        <button type="button" id="photo-details" aria-expanded="false" aria-label="照片详情" title="照片详情" aria-controls="photo-info">
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11.3v5.2"/><circle cx="12" cy="7.7" r="1.1" fill="currentColor" stroke="none"/></svg>
+        </button>
+        <button type="button" id="next" aria-label="下一张" title="下一张"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg></button>
+      </div>
+    </div>
+  </dialog>
+  <dialog class="screen dark" id="cinema" aria-labelledby="film-title">
+    <div class="screen-head">
+      <h2 id="film-title">从采摘到入仓</h2>
+      <form method="dialog"><button aria-label="关闭影片" autofocus><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m5 5 14 14M5 19 19 5"/></svg></button></form>
+    </div>
+    <div class="projection">
+      <video id="movie" playsinline webkit-playsinline controls preload="none" aria-label="阿公陈皮，从采摘到入仓"></video>
+      <p id="film-status" role="status" hidden></p>
+    </div>
+    <div class="chapters">
+      <div class="chapters-head"><h3>影片章节</h3><button type="button" data-album>实拍相册 <span aria-hidden="true">↗</span></button></div>
+      <div id="film-chapters"></div>
+    </div>
+  </dialog>
+  <p id="feedback" role="status"></p>
+</body>
+</html>

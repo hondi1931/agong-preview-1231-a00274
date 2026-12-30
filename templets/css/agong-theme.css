@@ -1,0 +1,352 @@
+/* 阿公陈皮｜从采摘到入仓 */
+/* 只随页载入当前标题和藏客姓名所需的字形。 */
+@font-face {
+  font-family: "Agong Nansong";
+  src: url("../../media/fonts/nansong-headings.woff2") format("woff2");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Noto Serif SC Headings";
+  src: url("../../media/fonts/noto-serif-sc-600.woff2") format("woff2");
+  font-weight: 600;
+  font-style: normal;
+  font-display: swap;
+}
+:root {
+  color-scheme: light;
+  --agong-paper: #fcfbf7;
+  --agong-section: #eeeee6;
+  --agong-pine: #1B3113;
+  --agong-gilt: #e6ca98;
+  --agong-sage: #eff2eb;
+  --inset: clamp(16px, 5vw, 40px);
+  --agong-surface: #fffefa;
+  --agong-linen: #f3f1e9;
+  --agong-green: #3D5A31;
+  --agong-wood: #8c5c2b;
+  --agong-brass: #ab8c61;
+  --agong-quiet: #5a685e;
+  --agong-on-dark: #fffefa;
+  --agong-ink: #243328;
+  --agong-muted: #626d64;
+  --agong-line: #dbdfd5;
+  --agong-font: "PingFang SC", -apple-system, BlinkMacSystemFont, "Noto Sans CJK SC", "Microsoft YaHei", sans-serif;
+  --agong-heading: "Agong Nansong", "南宋书局体", "Songti SC", "STSong", "Noto Serif SC Headings", "Noto Serif CJK SC", "Source Han Serif SC", SimSun, serif;
+  --caption: .8125rem;
+  --body: .9375rem;
+  --subhead: 1.125rem;
+  --heading: clamp(1.5rem,7.1vw,1.875rem);
+  --title: clamp(2.25rem, 13vw, 3.875rem);
+  --gutter: clamp(16px, 5vw, 90px);
+  --nav-height: 66px;
+  --safe: env(safe-area-inset-top, 0px);
+  --night: #101711;
+  -webkit-text-size-adjust: 100%;
+  scroll-padding-top: calc(var(--safe) + 10px);
+}
+*, *::before, *::after { box-sizing: border-box; }
+[hidden] { display: none !important; }
+body, h1, h2, h3, h4, h5, dl, dd, p, figure { margin: 0; }
+body { font: 400 var(--body)/1.55 var(--agong-font); font-synthesis: none; color: var(--agong-ink); background: var(--agong-paper); }
+h1, h2, h3 {
+  --tracking: .018em;
+  font-family: var(--agong-heading);
+  font-weight: 400;
+  letter-spacing: var(--tracking);
+  line-height: 1.4;
+}
+h3 { font-size: var(--subhead); }
+h4 {
+  font-family: var(--agong-font);
+  font-size: .9375rem;
+  font-weight: 600;
+  line-height: 1.4;
+}
+
+/* 原稿的圈约为字身的 46%。只用于主标题，副标题不加圈以拉开层级。 */
+:where(.cover-name, h2, h3):not(:empty)::after {
+  content:"";
+  display:inline-block;
+  position:relative;
+  width:.47em;
+  height:.47em;
+  margin-inline-start:-.47em;
+  left:calc(.235em - var(--ring-inset, .095em) - var(--tracking));
+  vertical-align:calc(var(--ring-lift, .045em) - .235em);
+  background:url("../../media/agong/brush-circle.svg") center / contain no-repeat;
+  pointer-events:none;
+}
+.folio-foot h3::after { display:none; }
+[data-ending="皮"] { --ring-inset:.125em; --ring-lift:.015em; }
+[data-ending="仓"] { --ring-inset:.235em; --ring-lift:.015em; }
+[data-ending="息"] { --ring-inset:.135em; --ring-lift:.105em; }
+[data-ending="源"] { --ring-inset:.105em; --ring-lift:.08em; }
+[data-ending="告"] { --ring-inset:.26em; --ring-lift:.04em; }
+[data-ending="据"] { --ring-inset:.19em; --ring-lift:0em; }
+[data-ending="考"] { --ring-inset:.29em; --ring-lift:.035em; }
+[data-ending="肉"], [data-ending="摘"] { --ring-inset:.17em; --ring-lift:0em; }
+[data-ending="节"] { --ring-inset:.265em; --ring-lift:.18em; }
+[data-ending="册"] { --ring-inset:.24em; --ring-lift:.015em; }
+[data-ending="物"], [data-ending="输"] { --ring-inset:.205em; --ring-lift:.015em; }
+[data-ending="晒"] { --ring-inset:.155em; --ring-lift:.015em; }
+button, a { color: inherit; touch-action: manipulation; }
+button { padding: 0; border: 0; font: inherit; background: none; cursor: pointer; }
+a { text-decoration: none; }
+summary { cursor: pointer; list-style: none; }
+summary::-webkit-details-marker { display: none; }
+:focus-visible { outline: 2px solid var(--agong-wood); outline-offset: 3px; }
+::selection { background: #e6e1c8; color: #122e25; }
+.icon { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 1.55; stroke-linecap: round; stroke-linejoin: round; flex: none; }
+.archive-frame { width: min(1120px, 100% - var(--gutter) * 2); margin-inline: auto; }
+.archive-head {
+  position: absolute;
+  inset: 0 0 auto;
+  z-index: 5;
+  color: var(--agong-on-dark);
+  padding-top:calc(var(--safe) + 8px);
+}
+.archive-head-inner, .archive-brand { display: flex; align-items: center; }
+.archive-head-inner { height: var(--nav-height); justify-content: space-between; }
+.archive-brand { min-height: 44px; }
+.archive-brand img { width: clamp(92px, 26vw, 110px); height: auto; display: block; }
+
+.cover {
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  align-items: flex-end;
+  min-height:calc(292px + var(--safe));
+  height:calc(min(96vw, 55svh) + var(--safe));
+  color: var(--agong-on-dark);
+  background: #1a2a1b;
+}
+.cover picture, .cover picture img { display: block; width: 100%; height: 100%; }
+.cover picture { position: absolute; inset: 0; z-index: -2; }
+.cover picture img { object-fit: cover; object-position:44% 50%; }
+/* 虚化仅作用于果园照片下缘，标题、红圈和播放键保持清晰。 */
+.cover picture::after {
+  content:"";
+  position:absolute;
+  inset:auto 0 0;
+  height:min(26%,135px);
+  pointer-events:none;
+  -webkit-backdrop-filter:blur(6px);
+  backdrop-filter:blur(6px);
+  -webkit-mask-image:linear-gradient(to top,black,transparent);
+  mask-image:linear-gradient(to top,black,transparent);
+}
+.cover::before {
+  content:"";
+  position:absolute;
+  inset:0;
+  z-index:-1;
+  background:linear-gradient(0deg,var(--agong-green),rgb(21 39 15/.84) 14%,rgb(21 39 15/.15) 34%,transparent 54%,transparent 70%,rgb(4 12 8/.57));
+}
+.cover-copy { display:flex; align-items:center; justify-content:space-between; gap:12px; padding:24px 0 23px; }
+.cover h1 { display:flex; align-items:flex-start; gap:.23em; font-size:var(--title); line-height:1.11; }
+/* 朱圈与竖排副签同步微下移，不影响主标题的行高和字距。 */
+.cover-name::after, .cover-tag { position:relative; top:2px; }
+.cover-name::after { background-size:80% auto; }
+.cover h1 .cover-tag { writing-mode:vertical-rl; text-orientation:upright; padding-inline-start:.1em; flex:none; font-size:.36em; line-height:1; letter-spacing:.055em; color:#f4deb2; }
+.watch-film { display:grid; place-items:center; min-width:44px; min-height:44px; flex:none; }
+.play-disc {
+  width:clamp(42px, 11.1vw, 56px);
+  aspect-ratio: 1;
+  display:grid;
+  place-items:center;
+  border:1px solid #fffefaaf;
+  background:#ffffff16;
+  border-radius:50%;
+  -webkit-backdrop-filter:blur(7px);
+  backdrop-filter:blur(7px);
+  transition:background .22s,transform .22s;
+}
+.play-disc svg { width:42%; fill:currentColor; }
+.watch-film:active .play-disc { transform:scale(.94); }
+main { overflow-x: clip; }
+/* 从封面末端的品牌绿过渡到实拍区纸色，长姓名换行时保持渐变长度。 */
+.owner-band {
+  position:relative;
+  background:linear-gradient(to bottom,var(--agong-green),#738665 20%,#bac4ad 45%,#eff0e5 78%,var(--agong-paper)) top / 100% min(100px,80%) no-repeat var(--agong-paper);
+  box-shadow:0 -1px var(--agong-green);
+}
+.ownership {
+  --card-inset:clamp(14px,5vw,36px);
+  position:relative;
+  isolation:isolate;
+  overflow:hidden;
+  padding:18px var(--card-inset);
+  border-radius:14px;
+  background:linear-gradient(110deg,#fffdf6 15%,#f6eed9);
+  box-shadow:0 6px 20px rgb(43 49 30/.055),inset 0 0 0 1px rgb(146 116 55/.10);
+}
+.ownership::before {
+  --citrus-width:clamp(216px,63vw,284px);
+  --branch:url("../../media/agong/citrus.png") right calc(-.265 * var(--citrus-width)) bottom calc(-.11 * var(--citrus-width)) / var(--citrus-width) auto no-repeat;
+  content:"";
+  position:absolute;
+  inset:0;
+  z-index:-1;
+  background:linear-gradient(90deg,transparent 50%,rgb(139 99 48/.16));
+  -webkit-mask:var(--branch);
+  mask:var(--branch);
+}
+.ownership dl { display:grid; gap:8px; }
+.ownership dt { font-size:var(--caption); color:#726a54; }
+.ownership dd { min-width:0; color:var(--agong-ink); font-size:var(--body); font-weight:500; overflow-wrap:anywhere; line-height:1.5; }
+.owner dt { width:4em; text-align-last:justify; text-justify:inter-character; }
+@supports not (text-align-last:justify) {
+  .owner dt::first-letter { letter-spacing:2em; }
+}
+.owner dd {
+  font-family:var(--agong-heading);
+  font-size:1.5rem;
+  font-weight:400;
+  line-height:1.3;
+  letter-spacing:.1em;
+}
+.batch dd { display:flex; align-items:center; font-variant-numeric:tabular-nums; letter-spacing:.025em; }
+#hero-batch { min-width:0; overflow-wrap:anywhere; }
+.copy-button { margin-block:-11px; display:grid; place-items:center; color:var(--agong-quiet); width:44px; height:44px; flex:none; }
+.copy-button .icon { width:16px; height:16px; }
+
+@media not all and (min-width:850px) {
+  /* 三行共用四字标签列，藏、客分别与果、称对齐。 */
+  .ownership dl > div {
+    display:grid;
+    grid-template-columns:4em minmax(0,1fr);
+    gap:clamp(10px,3.6vw,16px);
+    align-items:baseline;
+    font-size:var(--caption);
+  }
+  .ownership .owner { align-items:start; }
+  /* 抵消苹方小字和南宋书局体姓名的上留白差异。 */
+  .owner dt { line-height:1.4; }
+}
+
+.archive-trace { scroll-margin-top:-10px; }
+.archive-trace, .foot-band { background:var(--agong-section); }
+#expand-all, .archive-panel > summary, .archive-foot, .archive-foot a { display:flex; align-items:center; }
+.trace-band {
+  position:relative;
+  isolation:isolate;
+  background:var(--agong-green);
+  color:var(--agong-on-dark);
+}
+/* 保留木纹外缘和细年轮，两边淡出，避开标题与展开按钮。 */
+.trace-band::before {
+  --grain-fade:linear-gradient(90deg,transparent,black 27%,black 72%,transparent);
+  content:"";
+  position:absolute;
+  inset:0 12% 0 auto;
+  z-index:-1;
+  width:min(51%,216px);
+  pointer-events:none;
+  background:url("../../media/vi/grain-pine.svg") no-repeat center top -17px / 100% auto;
+  opacity:.66;
+  -webkit-mask-image:var(--grain-fade);
+  mask-image:var(--grain-fade);
+}
+.trace-heading {
+  display:grid;
+  grid-template-columns:minmax(0,1fr) auto;
+  align-items:center;
+  padding:18px 4px;
+  gap:12px;
+}
+.trace-heading h2 {
+  justify-self:start;
+  font-size:clamp(1.875rem,8.8vw,2.375rem);
+  line-height:1.2;
+}
+#expand-all {
+  justify-self:end;
+  color:#faf6e8;
+  gap:6px;
+  min-height:44px;
+  white-space:nowrap;
+  font-size:var(--caption);
+  line-height:1.5;
+}
+#expand-all:focus-visible { outline-color:var(--agong-gilt); }
+#expand-all .icon { height:17px; width:17px; }
+.archive-sections { display:grid; grid-template-columns:minmax(0,1fr); gap:16px; padding-top:20px; }
+.archive-panel { min-width:0; padding-inline:var(--inset); border-radius:14px; background:var(--agong-surface); }
+.archive-panel > summary { gap:12px; padding:18px 0; min-height:64px; }
+.archive-panel h3 { color:var(--agong-green); font-size:1.25rem; }
+.chapter { min-width:1.25em; flex:none; font-size:.875rem; letter-spacing:.045em; color:var(--agong-wood); font-weight:500; font-variant-numeric:tabular-nums; }
+.archive-panel > summary::after, .h5-stage > summary::after, .h5-watermark > summary::after {
+  content: "";
+  display: block;
+  margin: 0 5px 4px auto;
+  width: 9px;
+  height: 9px;
+  border-right: 1.4px solid currentColor;
+  border-bottom: 1.4px solid currentColor;
+  transform: rotate(45deg);
+  color: #677263;
+  flex: none;
+  transition: transform .2s;
+}
+.archive-panel[open] > summary::after, .h5-stage[open] > summary::after, .h5-watermark[open] > summary::after { transform: translateY(4px) rotate(225deg); }
+.archive-foot { gap: 18px; justify-content: space-between; padding: 18px 0 calc(32px + env(safe-area-inset-bottom,0px)); color: var(--agong-muted); }
+.archive-foot p { font-size: .75rem; }
+.archive-foot p span { display: inline-block; }
+.archive-foot a { font-size: var(--caption); gap: 4px; min-height: 44px; flex: none; }
+.archive-foot .icon { width: 16px; }
+@media(max-width:359px) {
+  :root { --body: .875rem; --inset:14px; }
+  .owner dd { font-size:1.375rem; }
+  .archive-panel h3 { font-size:1.125rem; }
+}
+@media(min-width:640px) {
+  :root {
+    --nav-height: 76px;
+    --heading: 2rem;
+    --subhead: 1.1875rem;
+    --title: clamp(3.875rem, 5.45vw, 5.375rem);
+    --caption: .875rem;
+  }
+  .archive-brand img { width: 116px; }
+  .cover { height:clamp(366px, 43vw, 68svh); }
+  .cover picture img { object-position:center 43%; }
+  .cover-copy { padding-bottom:clamp(32px,3vw,55px); }
+  .archive-panel h3 { font-size:1.4rem; }
+  .archive-panel > summary { min-height:84px; gap:15px; }
+  .archive-sections { padding-top:32px; gap:24px; }
+  .trace-heading { padding:24px 0; }
+  .trace-heading h2 { font-size:clamp(2.375rem,3vw,2.75rem); }
+  .trace-band::before {
+    width:248px;
+    right:max(20%,50% - 373px);
+    background-position:center top -22px;
+  }
+}
+@media(min-width:850px) {
+  .ownership { padding-block:26px; }
+  .ownership::before { opacity:.8; }
+  .ownership dl { grid-template-columns:minmax(0,.85fr) minmax(0,1.5fr) minmax(185px,1.1fr); gap:16px; padding-right:110px; }
+  .ownership dl > div { min-width:0; display:grid; align-content:start; gap:6px; }
+  .ownership dd { font-size:clamp(.9375rem,1.5vw,1.125rem); line-height:30px; }
+  .owner dd { font-size:1.8125rem; }
+}
+@media(min-width:1100px) {
+  :root { --nav-height: 88px; --heading: 2.125rem; --body: 1rem; }
+  .archive-brand img { width:132px; }
+  .ownership { padding-block:30px; }
+  .ownership dt { font-size:.9375rem; }
+}
+@media(min-width:1900px) {
+  .cover { height: max(728px, 34vw); }
+  .cover picture img { object-position:center 44%; }
+}
+@media (hover:hover) {
+  .watch-film:hover .play-disc { background:#ffffff38; transform:scale(1.04); }
+  .archive-panel > summary:hover h3, .archive-foot a:hover, .copy-button:hover { color: var(--agong-wood); }
+  #expand-all:hover { color:var(--agong-gilt); }
+}
+@media (prefers-reduced-motion:reduce) {
+  *, *::before, *::after { transition: none !important; animation: none !important; }
+}
