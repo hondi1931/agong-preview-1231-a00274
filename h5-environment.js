@@ -111,4 +111,10 @@
     options.append(button);
   }
   render(measures[0], buttons[0]);
+  const panel = document.getElementById("environment");
+  if (panel) {
+    panel.addEventListener("toggle", () => {
+      if (panel.open) requestAnimationFrame(() => chart.resize());
+    });
+  }
 })();
