@@ -288,9 +288,9 @@ main { overflow-x: clip; }
   transform: rotate(45deg);
   color: #677263;
   flex: none;
-  transition: transform .2s;
+  transition: transform .3s cubic-bezier(0.22, 1, 0.36, 1);
 }
-.archive-panel[open] > summary::after, .h5-stage[open] > summary::after, .h5-watermark[open] > summary::after { transform: translateY(4px) rotate(225deg); }
+.archive-panel[open]:not(.is-closing) > summary::after, .h5-stage[open]:not(.is-closing) > summary::after, .h5-watermark[open]:not(.is-closing) > summary::after { transform: translateY(4px) rotate(225deg); }
 .archive-foot { gap: 18px; justify-content: space-between; padding: 18px 0 calc(32px + env(safe-area-inset-bottom,0px)); color: var(--agong-muted); }
 .archive-foot p { font-size: .75rem; }
 .archive-foot p span { display: inline-block; }

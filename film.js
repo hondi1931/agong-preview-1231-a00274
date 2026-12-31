@@ -89,6 +89,7 @@
   }
   function recordInfo(frame,photo) {
     const list = frame.parentNode.querySelector(".field-info dl");
+    if (!list) return;
     const preview = previewFor(photo);
     const rows = recordOf(photo,preview);
     const note = rows.findIndex(([label])=>label==="模拟信息");

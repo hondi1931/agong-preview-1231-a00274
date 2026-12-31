@@ -163,7 +163,8 @@
 .field-info .evidence-slot + .evidence-slot { margin-top:0; }
 .field-info .evidence-missing > span { padding-block:6px; }
 .field-info .evidence-empty { margin-left:8px; }
-.h5-stage[open] { padding-bottom:4px; }
+.h5-stage[open] { padding-bottom: 16px; }
+.h5-stage:last-child[open] { padding-bottom: 4px; }
 .h5-stage-heading { font-weight:500; }
 @media(max-width:360px) {
   .journal-head { --heading:1.38rem; }
@@ -247,8 +248,9 @@
   height:100vh; height:100dvh; max-height:none; border-radius:0;
   color:var(--agong-on-dark); background:#000; overflow:hidden;
   user-select:none; -webkit-user-select:none;
-  animation:none;
+  animation: viewer-in .24s cubic-bezier(0.22, 1, 0.36, 1);
 }
+@keyframes viewer-in { from { opacity: 0; transform: scale(.97); } }
 #viewer::backdrop { background:#000; }
 #viewer button {
   width:44px; height:44px; display:grid; place-items:center;

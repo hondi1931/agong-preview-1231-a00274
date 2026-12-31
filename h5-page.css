@@ -143,13 +143,18 @@
   white-space: nowrap;
 }
 
-.report-gallery { display: grid; gap: 10px; min-width: 0; }
+.report-gallery {
+  display: grid;
+  min-width: 0;
+  border-radius: 12px;
+  overflow: hidden;
+  background: var(--agong-linen);
+}
 .report-tabs {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
-  padding: 1px 3px;
-  border-radius: 10px;
-  background: #f1f0e8;
+  padding: 2px 4px 4px;
+  background: #eceae0;
 }
 .report-tab {
   min-height: 44px;
@@ -162,7 +167,7 @@
   font-size: .875rem;
   letter-spacing: .02em;
   white-space: nowrap;
-  transition: color .18s, background-color .18s;
+  transition: color .22s ease, background-color .22s ease;
 }
 .report-tab[aria-selected="true"] {
   background-color: var(--agong-green);
@@ -171,15 +176,13 @@
 }
 .report-stage {
   position: relative;
-  border-radius: 12px;
-  background: var(--agong-linen);
   overflow: hidden;
 }
 .report-rail {
   position: relative;
   display: flex;
   gap: 10px;
-  padding: 14px 14px 16px;
+  padding: 14px 14px 14px;
   overflow-x: auto;
   overflow-y: hidden;
   scroll-snap-type: x mandatory;
@@ -254,30 +257,6 @@
 @media (hover: hover) and (pointer: fine) {
   .report-stage:hover .report-arrow { opacity: 1; pointer-events: auto; }
 }
-.report-dots {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 2px;
-}
-.report-dot {
-  display: grid;
-  place-items: center;
-  width: 28px;
-  height: 28px;
-}
-.report-dot::before {
-  content: "";
-  width: 7px;
-  height: 7px;
-  border-radius: 999px;
-  background: #cfd5c9;
-  transition: width .2s, background-color .2s;
-}
-.report-dot[aria-current="true"]::before {
-  width: 20px;
-  background: var(--agong-green);
-}
 
 .report-more {
   margin-top: 0;
@@ -300,22 +279,15 @@
   font-size: .875rem;
   font-weight: 500;
 }
-.h5-processing { display: grid; gap: 24px; }
-.h5-process-group { min-width:0; }
-.h5-process-heading { background:var(--agong-sage); padding:13px 15px; margin-bottom:4px; border-radius:8px; }
-.h5-process-heading h4 { color:var(--agong-green); font-size:.9375rem; font-weight:600; }
-.h5-process-heading .h5-date { color:#536055; }
-.h5-stage + .h5-stage { border-top:1px solid var(--agong-section); }
-.h5-stage-heading { color:var(--agong-ink); }
-.pending-media, .h5-date, .h5-media-option { font-size: var(--caption); color: var(--agong-muted); margin-top: 5px; }
-.h5-date { display: flex; gap: 2px 9px; flex-wrap: wrap; }
-.h5-stage > summary { display: flex; align-items: center; gap: 8px; padding-block: 12px; min-height: 52px; }
-.h5-stage-heading { font-size: var(--body); font-weight: 400; line-height: 1.45; }
+.h5-processing { display: grid; gap: 4px; }
+.h5-stage + .h5-stage { border-top: 1px solid var(--agong-section); }
+.h5-stage-heading { color: var(--agong-ink); font-size: var(--body); font-weight: 500; line-height: 1.45; }
+.h5-stage > summary { display: flex; align-items: center; gap: 8px; padding-block: 10px; min-height: 48px; }
+.h5-stage:first-child > summary { padding-top: 2px; min-height: 40px; }
 .h5-stage > summary::after { width: 7px; height: 7px; margin-left: 4px; }
 .stage-count { margin-left: auto; white-space: nowrap; }
-.h5-stage[open] { padding-bottom: 12px; }
-.h5-process-group > .h5-document { margin-top: 4px; padding: 12px; }
-.h5-document + .h5-stage { margin-top: 9px; }
+.h5-stage[open] { padding-bottom: 16px; }
+.h5-stage:last-child[open] { padding-bottom: 4px; }
 .h5-watermark > .h5-rows :is(dt,dd) { font-size: var(--caption); }
 .h5-watermark > .h5-rows > div { padding-block: 7px; }
 .evidence-stack { margin-top: 8px; }
@@ -488,7 +460,9 @@ video.evidence-media { aspect-ratio: 16 / 9; max-height: 440px; }
   .report-gallery { grid-column: 1; grid-row: 1 / 3; }
   .report-hero { grid-column: 2; grid-row: 1; }
   .report-more { grid-column: 2; grid-row: 2; }
-  .h5-processing { grid-template-columns: repeat(2,minmax(0,1fr)); gap: 5%; align-items: start; }
+  .h5-processing { grid-template-columns: repeat(2,minmax(0,1fr)); gap: 16px 5%; align-items: start; }
+  .h5-stage + .h5-stage { border-top: 0; }
+  .h5-stage:nth-child(n + 3) { border-top: 1px solid var(--agong-section); }
   .h5-process-heading h4, .history-title h4 { font-size: 1rem; }
   .h5-process-heading { padding-bottom: 17px; }
   .h5-document { padding: 18px 24px; }

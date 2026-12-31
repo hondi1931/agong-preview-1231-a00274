@@ -224,7 +224,7 @@
     }
     wrap.append(hero);
 
-    // 组件二：原件手势翻看画廊（纯中文标签 + 横向滑轨露边提示 + 圆点指示 + 轻点全屏放大）
+    // 组件二：原件手势翻看画廊（图在上 + 纯中文切换条在下，符合手机拇指区直觉）
     if (pages.length) {
       const gallery = element("div", "report-gallery");
       const tabs = element("div", "report-tabs");
@@ -234,9 +234,6 @@
       const stage = element("div", "report-stage");
       const rail = element("div", "report-rail");
       rail.setAttribute("aria-label", "左右滑动翻看报告原件，轻点放大");
-
-      const dots = element("div", "report-dots");
-      dots.setAttribute("aria-label", "报告页码");
 
       const viewerSeries = pages.map((page) => ({
         src: page.src,
@@ -256,16 +253,6 @@
         btn.setAttribute("aria-selected", String(index === 0));
         btn.addEventListener("click", () => goTo(index, true));
         tabs.append(btn);
-        return btn;
-      });
-
-      const dotButtons = pages.map((page, index) => {
-        const btn = element("button", "report-dot");
-        btn.type = "button";
-        btn.setAttribute("aria-label", "查看" + page.label);
-        btn.setAttribute("aria-current", index === 0 ? "true" : "false");
-        btn.addEventListener("click", () => goTo(index, true));
-        dots.append(btn);
         return btn;
       });
 
@@ -293,7 +280,6 @@
       function setActive(index) {
         active = (index + pages.length) % pages.length;
         tabButtons.forEach((btn, i) => btn.setAttribute("aria-selected", String(i === active)));
-        dotButtons.forEach((btn, i) => btn.setAttribute("aria-current", i === active ? "true" : "false"));
       }
 
       function goTo(index, smooth = true) {
@@ -361,7 +347,7 @@
       });
 
       stage.append(rail, ...navButtons);
-      gallery.append(tabs, stage, dots);
+      gallery.append(stage, tabs);
       wrap.append(gallery);
     }
 
@@ -398,93 +384,192 @@
     const alternative = stage.alternativeVideo;
     const useVideo = Boolean(assetUrl(alternative?.src));
     const slots = useVideo ? [{ ...alternative, kind: "video" }] : items(stage.slots);
-    const available = slots.filter(slot => assetUrl(slot.src)).length;
-    // 有正式凭证时直接展示原件，不将工序实拍计入该批的凭证数。
-    const samples = available ? [] : items(stage.fieldPhotos).filter(id => fieldCatalog.has(id));
-    block.open = Boolean(available || samples.length);
+    const availableSlots = slots.filter((slot) => assetUrl(slot.src));
+    const samples = availableSlots.length ? [] : items(stage.fieldPhotos).filter((id) => fieldCatalog.has(id));
+    if (!availableSlots.length && !samples.length) return null;
+
+    block.open = true;
     const heading = element("h5", "h5-stage-heading", stage.title);
     heading.id = headingId;
     const summary = element("summary");
-    const status = available ? available + " 份凭证" : samples.length ? "实拍 " + samples.length + " 张" : "待补充";
-    summary.append(heading, element("span", "stage-count", status));
+    const count = availableSlots.length || samples.length;
+    summary.append(heading, element("span", "stage-count", count + " 张"));
     block.append(summary);
+
     if (samples.length) {
       const frame = element("div", "field-view");
       frame.dataset.ids = samples.join(",");
       block.append(frame);
-    }
-    if (slots.length) {
+    } else if (availableSlots.length) {
       const stack = element("div", "evidence-stack");
-      for (const slot of slots) stack.append(evidenceSlot(slot, stage.watermark));
-      if (available) block.append(stack);
-      else {
-        const evidence = element("details", "batch-empty");
-        evidence.append(element("summary", "", "本批次凭证待补充"), stack);
-        block.append(evidence);
-      }
+      for (const slot of availableSlots) stack.append(evidenceSlot(slot, stage.watermark));
+      block.append(stack);
     }
-    if (alternative && !useVideo && slots.some((slot) => !assetUrl(slot.src))) {
-      block.querySelector(".batch-empty")?.append(element("p", "h5-media-option", "也可提供一段20秒的清洗视频"));
-    }
-
-    if (samples.length) {
-      const info = element("details", "h5-watermark field-info");
-      const title = element("summary");
-      title.append(element("span", "", "拍摄信息"), element("span", "field-status", "本批凭证待补充"));
-      info.append(title, element("dl", "h5-rows"));
-      const pending = block.querySelector(".batch-empty");
-      if (pending) {
-        pending.querySelector("summary").textContent = "本批所需资料";
-        info.append(pending);
-      }
-      block.append(info);
-    } else {
-      const watermark = watermarkPanel(stage.watermark);
-      if (watermark) block.append(watermark);
-    }
-
     return block;
   }
 
-  function renderProcessing(group, groupIndex) {
-    const region = element("section", "h5-process-group");
-    const header = element("header", "h5-process-heading");
-    const heading = element("h4", "", group.title);
-    heading.id = "h5-process-" + groupIndex + "-heading";
-    region.setAttribute("aria-labelledby", heading.id);
-    header.append(heading);
-    if (group.date) {
-      const dateLine = element("p", "h5-date");
-      const label = group.title === "采摘与运输" ? "本批采摘" : group.title === "加工与入仓" ? "本批加工" : "日期";
-      const date = group.date.replace(/^(\d{4}年)(\d{1,2}月)X+日[-至]\2X+日$/, "$1$2（日期待确认）");
-      dateLine.append(element("span", "h5-date-label", label), element("span", "h5-date-value", date));
-      header.append(dateLine);
+  function renderProcessingStages(groups) {
+    const fragment = document.createDocumentFragment();
+    let index = 0;
+    for (const group of items(groups)) {
+      for (const stage of items(group?.stages)) {
+        if (!stage) continue;
+        const node = renderStage(stage, "h5-stage-" + index + "-heading");
+        if (node) fragment.append(node);
+        if (stage.sheet && assetUrl(stage.sheet.src)) {
+          fragment.append(documentCard(stage.sheet, "加工记录表"));
+        }
+        index += 1;
+      }
     }
-    region.append(header);
-    items(group.stages).forEach((stage, stageIndex) => {
-      if (!stage) return;
-      region.append(renderStage(stage, "h5-stage-" + groupIndex + "-" + stageIndex + "-heading"));
-      if (stage.sheet) region.append(documentCard(stage.sheet, "加工记录表"));
+    return fragment;
+  }
+
+  const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+  const activeAnimations = new WeakMap();
+
+  function finishDetailsAnimation(details) {
+    const running = activeAnimations.get(details);
+    if (running) {
+      running.heightAnim?.cancel();
+      running.bodyAnims?.forEach((anim) => anim.cancel());
+      activeAnimations.delete(details);
+    }
+    details.style.height = "";
+    details.style.overflow = "";
+    details.classList.remove("is-closing", "is-animating");
+  }
+
+  function detailsChildren(details) {
+    const summary = details.firstElementChild;
+    return Array.from(details.children).filter((child) => child !== summary);
+  }
+
+  function animateDetails(details, expand, onComplete) {
+    const summary = details.firstElementChild;
+    if (!summary || reducedMotion.matches || typeof details.animate !== "function") {
+      finishDetailsAnimation(details);
+      details.open = expand;
+      if (onComplete) onComplete();
+      return;
+    }
+
+    // 在取消旧动画前抓取当前视觉高度，连续点击打断时无任何跳变。
+    const startHeight = details.getBoundingClientRect().height;
+    const prev = activeAnimations.get(details);
+    if (prev) {
+      prev.heightAnim?.cancel();
+      prev.bodyAnims?.forEach((anim) => anim.cancel());
+      activeAnimations.delete(details);
+    }
+
+    const cs = getComputedStyle(details);
+    const borderY = parseFloat(cs.borderTopWidth) + parseFloat(cs.borderBottomWidth);
+
+    if (expand) {
+      details.classList.remove("is-closing");
+      details.open = true;
+      details.style.height = "auto";
+      details.style.overflow = "hidden";
+      const endHeight = details.getBoundingClientRect().height;
+      details.style.height = startHeight + "px";
+      void details.offsetHeight;
+      details.classList.add("is-animating");
+
+      const bodyNodes = detailsChildren(details);
+      const duration = Math.min(400, Math.max(260, Math.round(230 + Math.abs(endHeight - startHeight) * 0.14)));
+      const heightAnim = details.animate(
+        { height: [startHeight + "px", endHeight + "px"] },
+        { duration, easing: "cubic-bezier(0.22, 1, 0.36, 1)" }
+      );
+      const bodyAnims = bodyNodes.map((node) => node.animate(
+        { opacity: [0, 1], transform: ["translateY(-6px)", "translateY(0)"] },
+        { duration: Math.min(320, duration), easing: "cubic-bezier(0.22, 1, 0.36, 1)" }
+      ));
+      activeAnimations.set(details, { heightAnim, bodyAnims });
+      heightAnim.onfinish = () => {
+        activeAnimations.delete(details);
+        details.style.height = "";
+        details.style.overflow = "";
+        details.classList.remove("is-animating");
+        if (onComplete) onComplete();
+      };
+    } else {
+      details.classList.add("is-closing", "is-animating");
+      details.style.overflow = "hidden";
+      details.style.height = startHeight + "px";
+      void details.offsetHeight;
+
+      const endHeight = summary.getBoundingClientRect().height + borderY;
+      const bodyNodes = detailsChildren(details);
+      const duration = Math.min(340, Math.max(230, Math.round(200 + Math.abs(startHeight - endHeight) * 0.11)));
+      const heightAnim = details.animate(
+        { height: [startHeight + "px", endHeight + "px"] },
+        { duration, easing: "cubic-bezier(0.4, 0, 0.2, 1)" }
+      );
+      const bodyAnims = bodyNodes.map((node) => node.animate(
+        { opacity: [1, 0], transform: ["translateY(0)", "translateY(-4px)"] },
+        { duration: Math.min(200, duration), easing: "ease-out", fill: "forwards" }
+      ));
+      activeAnimations.set(details, { heightAnim, bodyAnims });
+      heightAnim.onfinish = () => {
+        bodyAnims.forEach((anim) => anim.cancel());
+        activeAnimations.delete(details);
+        details.open = false;
+        details.style.height = "";
+        details.style.overflow = "";
+        details.classList.remove("is-closing", "is-animating");
+        if (onComplete) onComplete();
+      };
+    }
+  }
+
+  function bindSmoothDetails(details) {
+    const summary = details.firstElementChild;
+    if (!summary || summary.tagName !== "SUMMARY") return;
+    summary.addEventListener("click", (event) => {
+      event.preventDefault();
+      const willOpen = !details.open || details.classList.contains("is-closing");
+      animateDetails(details, willOpen);
     });
-    return region;
   }
 
   function bindArchive() {
     const panels = [...document.querySelectorAll(".archive-panel")];
     const stages = [...document.querySelectorAll(".h5-stage")];
     const disclosures = panels.concat(stages);
+    const allDetails = [...document.querySelectorAll("details")];
     const toggle = byId("expand-all");
 
+    for (const item of allDetails) bindSmoothDetails(item);
+
     function updateToggle() {
-      const open = disclosures.every(item => item.open);
+      const open = panels.every((item) => item.open && !item.classList.contains("is-closing"));
       toggle.querySelector("span").textContent = open ? "全部收起" : "全部展开";
       toggle.querySelector("path").setAttribute("d", open
         ? "m6 4 6 6 6-6M6 20l6-6 6 6"
         : "m6 9 6-6 6 6M6 15l6 6 6-6");
     }
     toggle.addEventListener("click", () => {
-      const expand = !disclosures.every(item => item.open);
-      for (const item of disclosures) item.open = expand;
+      const expand = !panels.every((item) => item.open && !item.classList.contains("is-closing"));
+      if (expand) {
+        for (const stage of stages) {
+          finishDetailsAnimation(stage);
+          stage.open = true;
+        }
+        for (const panel of panels) {
+          if (!panel.open || panel.classList.contains("is-closing")) {
+            animateDetails(panel, true, updateToggle);
+          }
+        }
+      } else {
+        for (const panel of panels) {
+          if (panel.open && !panel.classList.contains("is-closing")) {
+            animateDetails(panel, false, updateToggle);
+          }
+        }
+      }
+      updateToggle();
     });
     for (const item of disclosures) {
       item.addEventListener("toggle", () => {
@@ -548,9 +633,7 @@
     byId("copy-number").hidden = !code;
     appendRows(byId("planting-rows"), fields);
     byId("report-content").append(renderReport(content.report));
-    items(content.processing).forEach((group, groupIndex) => {
-      if (group) byId("process-content").append(renderProcessing(group, groupIndex));
-    });
+    byId("process-content").append(renderProcessingStages(content.processing));
     appendRows(byId("product-rows"), [
       { label: "批次编号", value: plantingValue("批次编号") },
       { label: "入仓日期", value: product.storedAt },
