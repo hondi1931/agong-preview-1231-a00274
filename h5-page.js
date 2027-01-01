@@ -600,19 +600,23 @@
 
     let clear;
     const feedback = byId("feedback");
-    byId("copy-number").addEventListener("click", async () => {
-      const batch = byId("hero-batch");
-      try {
-        await navigator.clipboard.writeText(batch.textContent);
-        feedback.textContent = "批次编号已复制";
-      } catch {
-        const selection = window.getSelection();
-        selection.selectAllChildren(batch);
-        feedback.textContent = "已选中批次编号，请手动复制";
-      }
-      clearTimeout(clear);
-      clear = setTimeout(() => { feedback.textContent = ""; }, 2100);
-    });
+    const copyButton = byId("copy-number");
+    if (copyButton) {
+      copyButton.addEventListener("click", async () => {
+        const batch = byId("hero-batch");
+        if (!batch) return;
+        try {
+          await navigator.clipboard.writeText(batch.textContent);
+          feedback.textContent = "批次编号已复制";
+        } catch {
+          const selection = window.getSelection();
+          selection.selectAllChildren(batch);
+          feedback.textContent = "已选中批次编号，请手动复制";
+        }
+        clearTimeout(clear);
+        clear = setTimeout(() => { feedback.textContent = ""; }, 2100);
+      });
+    }
   }
 
   // 上方实拍优先。即使以后误把同一原片编入两套图集，底部也不重复显示。
@@ -628,16 +632,16 @@
     const product = content.product ?? {};
     byId("customer-name").textContent = content.customer?.name ?? "";
     const code = plantingValue("批次编号");
-    byId("hero-batch").textContent = code;
+    if (byId("hero-batch")) byId("hero-batch").textContent = code;
     byId("hero-orchard").textContent = plantingValue("果园名称");
-    byId("copy-number").hidden = !code;
+    if (byId("copy-number")) byId("copy-number").hidden = !code;
     appendRows(byId("planting-rows"), fields);
     byId("report-content").append(renderReport(content.report));
     byId("process-content").append(renderProcessingStages(content.processing));
     appendRows(byId("product-rows"), [
       { label: "批次编号", value: plantingValue("批次编号") },
       { label: "入仓日期", value: product.storedAt },
-      { label: "品类", value: product.category },
+      { label: "品种", value: product.variety || product.category },
       { label: "质量等级", value: plantingValue("质量等级") },
       { label: "检测机构", value: product.inspectionAgency },
       { label: "含水量", value: product.moisture },

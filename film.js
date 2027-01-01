@@ -6,7 +6,7 @@
   const photos = chapters.flatMap(ch => ch.photos.map(p => ({...p, chapter: ch})));
   const album = $("album"), viewer = $("viewer"), cinema = $("cinema");
   const movie = $("movie"), room = $("photo-room"), image = $("full-photo");
-  const url = (p, size = "thumb") => "./media/film/" + size + "/" + p.id + ".webp";
+  const url = (p, size = "thumb") => "./media/film/" + size + "/" + p.id + "." + (p.ext || "webp");
   const pad = n => String(n).padStart(2, "0");
   const clock = seconds => pad(Math.floor(Math.round(seconds) / 60)) + ":" + pad(Math.round(seconds) % 60);
   const reduced = matchMedia("(prefers-reduced-motion: reduce)");
@@ -36,30 +36,53 @@
     return img;
   }
   const shotDate = p => p.shot.slice(0,10).replaceAll("-",".") + "  " + p.shot.slice(11,16);
-  // 原片的当地时间与星期不随访问者所在时区改变。基地地址取自种植档案，不作 GPS 定位。
+  // 原片的当地时间与星期不随访问者所在时区改变。支持按工序单独覆盖日期与加工/仓储基地。
   const planting = new Map(window.agongH5Content.planting.map(row=>[row.label,row.value]));
+  const stageMeta = new Map(
+    (window.agongH5Content.processing || [])
+      .flatMap(group => group?.stages || [])
+      .filter(stage => stage?.id)
+      .map(stage => [stage.id, stage])
+  );
   const extraFields = ["经纬度","坐标系","海拔","天气","温度"];
+  function effectiveDate(p) {
+    const custom = stageMeta.get(p.chapter?.key)?.date;
+    return /^\d{4}-\d{2}-\d{2}$/.test(custom || "") ? custom : p.shot.slice(0,10);
+  }
+  function effectiveBase(p, refAddress) {
+    const customSite = stageMeta.get(p.chapter?.key)?.site?.trim();
+    if (customSite) return customSite;
+    const isOrchardStage = ["harvest","transport"].includes(p.chapter?.key);
+    const name = planting.get("果园名称")?.replace(/^江门市新会区/,"");
+    if (refAddress) {
+      return isOrchardStage
+        ? [refAddress.replace(/^广东省/,""), name].filter(Boolean).join(" · ")
+        : [refAddress.replace(/^广东省/,""), name].filter(Boolean).join(" · ");
+    }
+    return p.chapter?.key==="harvest" ? planting.get("种植基地") : "";
+  }
   function previewFor(p) {
     const ref = window.agongH5Content.stampPreview;
-    const day = ref?.days?.[p.shot.slice(0,10)];
-    const temperature = day?.temperatures?.[Number(p.shot.slice(11,13))];
-    if (temperature == null || p.watermark) return null;
+    if (!ref || p.watermark) return null;
+    const date = effectiveDate(p);
+    const hour = Number(p.shot.slice(11,13));
+    const day = ref.days?.[date] || { weather: "晴", wind: "东北风", temperatures: {} };
+    const temperature = day.temperatures?.[hour] ?? 21;
     return {
-      经度:ref.longitude, 纬度:ref.latitude, 坐标系:"WGS84", 基地:ref.address,
-      海拔:ref.altitude, 天气:day.weather, 温度:temperature+"°C", 风向:day.wind,
+      经度:ref.longitude, 纬度:ref.latitude, 坐标系:"WGS84", 基地:effectiveBase(p, ref.address),
+      海拔:ref.altitude, 天气:day.weather || "晴", 温度:temperature+"°C", 风向:day.wind || "东北风",
     };
   }
   function recordOf(p,preview = previewFor(p)) {
-    const date = p.shot.slice(0,10);
+    const date = effectiveDate(p);
     const weekday = "日一二三四五六"[new Date(date+"T00:00:00Z").getUTCDay()];
     const time = date + " " + p.shot.slice(11,19) + "  星期" + weekday;
     const orchard = ["harvest","transport"].includes(p.chapter.key);
     const fields = [
       ...(orchard ? [["果园",planting.get("果园名称")]] : []),
-      ["基地",preview?.基地 || (p.chapter.key==="harvest" && planting.get("种植基地"))],
+      ["基地",preview?.基地 || effectiveBase(p, "")],
       ["时间",time],
       ["工序",p.caption],
-      ["备注","阿公陈皮"],
       ...(preview ? [["模拟信息","以下定位、海拔和室外气象按果园位置及拍摄时段模拟。"], ...Object.entries(preview).filter(([key])=>key!=="基地")]
         : extraFields.map(key=>[key,p.watermark?.[key]])),
     ].filter(([,value])=>value);
@@ -73,14 +96,15 @@
       const info = Object.fromEntries(rows);
       const coordinates = el("span","stamp-coordinates");
       coordinates.append(el("span","","经度："+info.经度),el("span","","纬度："+info.纬度));
-      const name = planting.get("果园名称")?.replace(/^江门市新会区/,"");
-      const site = [info.基地.replace(/^广东省/,""),name].filter(Boolean).join(" · ");
       const weather = el("span","","天气：");
       const icon = el("i",info.天气==="晴"?"stamp-sun":"stamp-cloud");
       icon.setAttribute("aria-hidden","true");
       weather.append(icon,[info.天气,info.温度,info.风向].join("  "));
-      block.append(coordinates, el("span","","基地："+site), el("span","","时间："+info.时间),
-        el("span","","海拔："+info.海拔), weather, el("span","","备注："+info.备注+" · "+info.工序));
+      block.append(coordinates, el("span","","基地："+info.基地), el("span","","时间："+info.时间),
+        el("span","","海拔："+info.海拔), weather);
+      if (!window.agongH5Content.hideStampRemark && info.工序) {
+        block.append(el("span","","备注："+info.工序));
+      }
     } else {
       for (const [name,value] of rows) block.append(el("span","",name+"："+value));
     }
