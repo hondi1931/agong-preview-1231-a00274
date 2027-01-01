@@ -83,7 +83,7 @@
       ["基地",preview?.基地 || effectiveBase(p, "")],
       ["时间",time],
       ["工序",p.caption],
-      ...(preview ? [["模拟信息","以下定位、海拔和室外气象按果园位置及拍摄时段模拟。"], ...Object.entries(preview).filter(([key])=>key!=="基地")]
+      ...(preview ? Object.entries(preview).filter(([key])=>key!=="基地")
         : extraFields.map(key=>[key,p.watermark?.[key]])),
     ].filter(([,value])=>value);
     return fields;
@@ -108,7 +108,6 @@
     } else {
       for (const [name,value] of rows) block.append(el("span","",name+"："+value));
     }
-    block.append(el("small","",preview?"定位及气象模拟":"水印示例"));
     return block;
   }
   function recordInfo(frame,photo) {
