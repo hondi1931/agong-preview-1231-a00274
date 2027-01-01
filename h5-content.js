@@ -153,7 +153,7 @@
             id: "harvest",
             title: "摘果",
             date: activeVariety.stageDates.harvest || "",
-            fieldPhotos: [9004, 8995, 8368, 8514, 8399],
+            fieldPhotos: [8310, 8315, 8368, 8514, 8399],
             slots: [
               { label: "现场采摘 1", src: "" },
               { label: "现场采摘 2", src: "" },
