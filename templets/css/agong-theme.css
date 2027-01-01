@@ -190,46 +190,46 @@ main { overflow-x: clip; }
   box-shadow:0 -1px var(--agong-green);
 }
 .ownership {
-  --card-inset:clamp(18px,5.6vw,38px);
+  --card-inset:clamp(20px,5.8vw,40px);
   position:relative;
   isolation:isolate;
   overflow:hidden;
   padding:0;
   border-radius:16px;
-  background:linear-gradient(112deg,#fffdf8 14%,#f7efe0);
-  box-shadow:0 8px 24px rgb(43 49 30/.065),inset 0 0 0 1px rgb(146 116 55/.14);
+  background:linear-gradient(115deg,#fffefa 12%,#f7efe0);
+  box-shadow:0 8px 26px rgb(43 49 30/.07),inset 0 0 0 1px rgb(146 116 55/.15);
 }
 .ownership-body {
   position:relative;
   isolation:isolate;
   overflow:hidden;
   display:grid;
-  gap:13px;
-  padding:22px var(--card-inset) 20px;
+  gap:16px;
+  padding:26px var(--card-inset) 24px;
 }
 .ownership-body::before {
-  --citrus-width:clamp(210px,58vw,276px);
-  --branch:url("../../media/agong/citrus.png") right calc(-.25 * var(--citrus-width)) bottom calc(-.16 * var(--citrus-width)) / var(--citrus-width) auto no-repeat;
+  --citrus-width:clamp(220px,60vw,288px);
+  --branch:url("../../media/agong/citrus.png") right calc(-.24 * var(--citrus-width)) bottom calc(-.14 * var(--citrus-width)) / var(--citrus-width) auto no-repeat;
   content:"";
   position:absolute;
   inset:0;
   z-index:-1;
-  background:linear-gradient(96deg,transparent 48%,rgb(139 99 48/.16));
+  background:linear-gradient(96deg,transparent 46%,rgb(139 99 48/.16));
   -webkit-mask:var(--branch);
   mask:var(--branch);
   pointer-events:none;
 }
-.ownership dt { font-size:.84375rem; color:#726a54; }
-.ownership dd { min-width:0; color:var(--agong-ink); font-size:1rem; font-weight:500; overflow-wrap:anywhere; line-height:1.5; }
+.ownership dt { font-size:.875rem; color:#726a54; }
+.ownership dd { min-width:0; color:var(--agong-ink); font-size:1.03125rem; font-weight:500; overflow-wrap:anywhere; line-height:1.5; }
 .owner dt { width:4em; text-align-last:justify; text-justify:inter-character; }
 @supports not (text-align-last:justify) {
   .owner dt::first-letter { letter-spacing:2em; }
 }
 .owner dd {
   font-family:var(--agong-heading);
-  font-size:1.6875rem;
+  font-size:1.8125rem;
   font-weight:400;
-  line-height:1.28;
+  line-height:1.25;
   letter-spacing:.1em;
 }
 .ownership-foot {
@@ -237,24 +237,24 @@ main { overflow-x: clip; }
   align-items:center;
   justify-content:center;
   gap:14px;
-  padding:11px var(--card-inset);
-  background:linear-gradient(90deg,#ece1c7 0%,#f5edd9 50%,#ece1c7 100%);
-  border-top:1px solid rgb(146 116 55/.18);
+  padding:15px var(--card-inset);
+  background:linear-gradient(90deg,#e9dec2 0%,#f5ecd7 50%,#e9dec2 100%);
+  border-top:1px solid rgb(146 116 55/.20);
 }
 .ownership-foot::before,
 .ownership-foot::after {
   content:"";
   flex:1;
-  max-width:76px;
+  max-width:74px;
   height:1px;
 }
 .ownership-foot::before {
-  background:linear-gradient(90deg,transparent,rgb(146 116 55/.34));
+  background:linear-gradient(90deg,transparent,rgb(146 116 55/.38));
 }
 .ownership-foot::after {
-  background:linear-gradient(270deg,transparent,rgb(146 116 55/.34));
+  background:linear-gradient(270deg,transparent,rgb(146 116 55/.38));
 }
-.gdna-logo { display:block; height:30px; width:auto; flex:none; }
+.gdna-logo { display:block; height:33px; width:auto; flex:none; }
 
 @media not all and (min-width:850px) {
   /* 上半区藏客与果园舒展两行对齐，下半区通栏居中承托广东农安标识。 */
@@ -372,20 +372,20 @@ main { overflow-x: clip; }
   .ownership-body {
     grid-template-columns:minmax(0,.85fr) minmax(0,1.5fr);
     gap:24px;
-    padding:28px var(--card-inset) 24px;
+    padding:32px var(--card-inset) 28px;
     padding-right:110px;
   }
-  .ownership-body > div { min-width:0; display:grid; align-content:start; gap:7px; }
-  .ownership-foot { padding:13px var(--card-inset); gap:18px; }
-  .ownership-foot::before, .ownership-foot::after { max-width:120px; }
-  .gdna-logo { height:34px; }
-  .ownership dd { font-size:clamp(1rem,1.5vw,1.15rem); line-height:30px; }
-  .owner dd { font-size:1.9375rem; }
+  .ownership-body > div { min-width:0; display:grid; align-content:start; gap:8px; }
+  .ownership-foot { padding:16px var(--card-inset); gap:20px; }
+  .ownership-foot::before, .ownership-foot::after { max-width:130px; }
+  .gdna-logo { height:38px; }
+  .ownership dd { font-size:clamp(1.0625rem,1.5vw,1.1875rem); line-height:30px; }
+  .owner dd { font-size:2.0625rem; }
 }
 @media(min-width:1100px) {
   :root { --nav-height: 88px; --heading: 2.125rem; --body: 1rem; }
   .archive-brand img { width:132px; }
-  .ownership-body { padding-block:32px 26px; }
+  .ownership-body { padding-block:36px 30px; }
   .ownership dt { font-size:.9375rem; }
 }
 @media(min-width:1900px) {
