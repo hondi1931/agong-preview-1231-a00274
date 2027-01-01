@@ -225,10 +225,11 @@ main { overflow-x: clip; }
   letter-spacing:.1em;
 }
 .gdna-brand dd { display:flex; align-items:center; }
-.gdna-logo { display:block; height:38px; width:auto; }
+.gdna-logo { display:block; height:32px; width:auto; }
 
 @media not all and (min-width:850px) {
-  /* 藏客与果园共用四字标签列，下方放置广东农安标识。 */
+  /* 藏客与果园保持清爽两行对齐，广东农安标识置于右上角平衡版面，不另起空行。 */
+  .ownership dl { gap:10px; }
   .ownership dl > div:not(.gdna-brand) {
     display:grid;
     grid-template-columns:4em minmax(0,1fr);
@@ -236,13 +237,12 @@ main { overflow-x: clip; }
     align-items:baseline;
     font-size:var(--caption);
   }
+  .ownership .owner { align-items:center; padding-right:104px; }
   .ownership .gdna-brand {
-    padding-top:4px;
-    margin-top:2px;
-    border-top:1px solid rgb(146 116 55/.12);
+    position:absolute;
+    top:17px;
+    right:var(--card-inset);
   }
-  .ownership .owner { align-items:start; }
-  /* 抵消苹方小字和南宋书局体姓名的上留白差异。 */
   .owner dt { line-height:1.4; }
 }
 
@@ -347,9 +347,9 @@ main { overflow-x: clip; }
 @media(min-width:850px) {
   .ownership { padding-block:26px; }
   .ownership::before { opacity:.8; }
-  .ownership dl { grid-template-columns:minmax(0,.85fr) minmax(0,1.5fr) auto; gap:16px; align-items:center; padding-right:90px; }
+  .ownership dl { grid-template-columns:minmax(0,.85fr) minmax(0,1.5fr) auto; gap:16px; align-items:center; padding-right:24px; }
   .ownership dl > div:not(.gdna-brand) { min-width:0; display:grid; align-content:start; gap:6px; }
-  .gdna-logo { height:44px; }
+  .gdna-logo { height:40px; }
   .ownership dd { font-size:clamp(.9375rem,1.5vw,1.125rem); line-height:30px; }
   .owner dd { font-size:1.8125rem; }
 }
