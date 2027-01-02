@@ -630,10 +630,14 @@
     const fields = items(content.planting);
     const plantingValue = (label) => fields.find((row) => row?.label === label)?.value ?? "";
     const product = content.product ?? {};
-    byId("customer-name").textContent = content.customer?.name ?? "";
+    const customer = content.customer ?? {};
+    if (byId("hero-applicant")) byId("hero-applicant").textContent = customer.applicantUnit || plantingValue("果园名称");
+    if (byId("customer-name")) byId("customer-name").textContent = customer.name ?? "";
+    if (byId("hero-certifier")) byId("hero-certifier").textContent = customer.certificationUnit ?? "";
+    if (byId("hero-agency")) byId("hero-agency").textContent = customer.inspectionAgency || product.inspectionAgency || "";
     const code = plantingValue("批次编号");
     if (byId("hero-batch")) byId("hero-batch").textContent = code;
-    byId("hero-orchard").textContent = plantingValue("果园名称");
+    if (byId("hero-orchard")) byId("hero-orchard").textContent = plantingValue("果园名称");
     if (byId("copy-number")) byId("copy-number").hidden = !code;
     appendRows(byId("planting-rows"), fields);
     byId("report-content").append(renderReport(content.report));

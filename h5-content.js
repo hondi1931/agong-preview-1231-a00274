@@ -3,14 +3,17 @@
   "use strict";
 
   const orchard = "屋企柑果园";
-  const plantingLocation = "广东省江门市新会区深吕村";
+  const plantingLocation = "江门市新会区深吕村";
 
   // 多合伙人 × 三品种（二红 / 大红 / 冬后）档案预设。
   // 可通过链接参数切换，例如 ?partner=wuqi&type=erhong / dahong / donghou
   const partners = {
     wuqi: {
+      applicantUnit: "新会屋企柑果园",
       customerName: "张老师",
-      orchardName: "江门市新会区屋企柑果园",
+      certificationUnit: "xxxxxxxx",
+      inspectionAgency: "深圳中检联检测有限公司",
+      orchardName: orchard,
       plantingLocation,
       freshWeight: "", // 专属藏客鲜果斤数（待提供后填入）
     },
@@ -19,23 +22,23 @@
   const varieties = {
     erhong: {
       name: "二红柑",
-      productVariety: "", // 具体品种名称待提供后填入（如：圈枝二红）
-      batchCode: "20261118-1128", // 待按品类新编号规则替换
-      storedAt: "",
+      productVariety: "圈枝二红皮",
+      batchCode: "20261118-006",
+      storedAt: "20261128",
       stageDates: {}, // 各工序日期：{ harvest: "2026-11-18", transport: "2026-11-18", washing: "...", "sun-drying": "...", drying: "...", storage: "..." }
     },
     dahong: {
       name: "大红柑",
-      productVariety: "",
-      batchCode: "20261118-1128",
-      storedAt: "",
+      productVariety: "圈枝大红皮",
+      batchCode: "20261118-006",
+      storedAt: "20261128",
       stageDates: {},
     },
     donghou: {
       name: "冬后柑",
-      productVariety: "",
-      batchCode: "20261118-1128",
-      storedAt: "",
+      productVariety: "圈枝冬后皮",
+      batchCode: "20261118-006",
+      storedAt: "20261128",
       stageDates: {},
     },
   };
@@ -71,7 +74,12 @@
 
   window.agongH5Content = {
     profiles: { partners, varieties },
-    customer: { name: activePartner.customerName },
+    customer: {
+      applicantUnit: activePartner.applicantUnit,
+      name: activePartner.customerName,
+      certificationUnit: activePartner.certificationUnit,
+      inspectionAgency: activePartner.inspectionAgency,
+    },
     // 仅供实拍图排版预览。照片已有独立 watermark 时优先使用其原始内容。
     stampPreview: {
       longitude: "113.1007°E", latitude: "22.4781°N", altitude: "3.6 米",
@@ -85,34 +93,34 @@
       { label: "批次编号", value: activeVariety.batchCode },
       { label: "种植基地", value: activePartner.plantingLocation },
       { label: "果园名称", value: activePartner.orchardName },
-      { label: "土地性质", value: "水田地" },
+      { label: "土地性质", value: "茶枝柑专用" },
       { label: "树龄", value: "8年" },
       { label: "品种", value: "圈枝" },
       { label: "质量等级", value: "一等" },
-      { label: "种植方式", value: "绿色种植" },
+      { label: "种植方式", value: "生态种植" },
       { label: "成熟度", value: activeVariety.name },
       { label: "鲜果斤数", value: activePartner.freshWeight },
-      { label: "技术指导", value: "江门市新会区长盛农业技术部" },
+      { label: "种植服务", value: "长盛农业技术部" },
     ],
     report: {
       title: "新会柑皮检测报告",
-      verdict: "12 项检测全部合格",
+      verdict: "全部合格",
       subtitle: "深圳中检联权威检测 · 2026年12月出具",
       status: "全部合格",
       src: "./media/reports/AFSQG121566001C.pdf",
       highlights: [
-        { label: "11 项农残", value: "均未检出" },
-        { label: "重金属铅", value: "安全达标" },
+        { label: "农残", value: "均未检出" },
+        { label: "重金属", value: "安全达标" },
         { label: "检测机构", value: "国家认证" },
       ],
       details: [
         { label: "报告编号", value: "AFSQG121566001C" },
         { label: "检测机构", value: "深圳中检联检测有限公司" },
         { label: "机构资质", value: "CMA 202319002128 · CNAS L6287" },
-        { label: "委托单位", value: "江门市新会区屋企柑果园（个体工商户）" },
-        { label: "送检样品", value: "新会柑皮（350 克）" },
+        { label: "委托单位", value: "江门市新会区屋企柑果园" },
+        { label: "送检样品", value: "2026年果园新皮" },
         { label: "检测日期", value: "2026-12-24 至 2026-12-30" },
-        { label: "判定依据", value: "GH/T 1091-2014《代用茶》" },
+        { label: "判定依据", value: "GH/T 1091-2014" },
       ],
       pages: [
         {
